@@ -1,0 +1,26 @@
+summary = "Bússola que acha biomas e mostra quantos blocos faltam até chegar."
+
+description = """
+## Bússola da Natureza Eclipse 🧭💚
+
+Usa a bússola na mão e abre o **menu de biomas**, igual ao mod original: grade com 64 biomas, páginas, informações do bioma escolhido, teleportar, resetar e fechar.
+
+Depois de escolher, a tela mostra o tempo todo **quantos blocos faltam**, a direção e as coordenadas, diminuindo conforme tu anda até chegar.
+
+- Item no inventário criativo, em aba própria
+- Craft: folha, esmeralda + bússola comum + esmeralda, folha
+- Comandos de apoio: `/natureza`, `/natureza <bioma>`, `/bioma <bioma>`, `/natureza_parar` e `/bussola_natureza`
+- Verde neon Eclipse, em português
+
+Código, textura e textos originais, recriado em Rust para Sunrise/Starling.
+"""
+
+categories = ["adventure", "utility", "equipment"]
+
+[[screenshots]]
+path = "page/menu-biomas.png"
+caption = "Prévia do menu de seleção de biomas"
+
+[[screenshots]]
+path = "page/bussola.png"
+caption = "Prévia do item Bússola da Natureza Eclipse"

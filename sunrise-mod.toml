@@ -4,6 +4,8 @@ version = "2.1.0"
 description = "Bússola que acha biomas e mostra quantos blocos faltam. Usa na mão para abrir o menu ou digita /natureza."
 authors = ["Waxen"]
 license = "MIT"
+homepage = "https://github.com/Heliotes/eclipse-natures-compass-rust"
+issues = "https://github.com/Heliotes/eclipse-natures-compass-rust/issues"
 side = "both"
 
 [native]

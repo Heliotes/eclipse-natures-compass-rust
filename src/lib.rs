@@ -8,8 +8,8 @@ use std::sync::Mutex;
 use mod_api::{
     Command, CommandArgumentValue, CommandSource, Flow, Hooks, HostSide, Identifier,
     InteractionResult, ItemStack, MenuClickedEvent, MenuReplace, PermissionLevel,
-    RegisterCommandsEvent, RightClickItemEvent, ServerHost, ServerStoppedEvent,
-    ServerTickEvent, Text,
+    MenuPart, RegisterCommandsEvent, RegistrationContext, Registrar,
+    RightClickItemEvent, ServerHost, ServerStoppedEvent, ServerTickEvent, Text,
 };
 
 const ITEM_ID: &str = "eclipse_natures_compass:natures_compass";
@@ -168,7 +168,7 @@ fn hud(x: f64, z: f64, name: &str, tx: i64, tz: i64) -> String {
 
 fn stack(host: &dyn ServerHost, id: &str, name: &str) -> Option<ItemStack> {
     let identifier = Identifier::parse(id).ok()?;
-    let mut item = ItemStack::new(host.item_key(&identifier)?, 1);
+    let mut item = ItemStack::new(host.item_key(&identifier)?, 1)?;
     let _ = item.set_custom_name(host, Some(&Text::literal(name)));
     Some(item)
 }
@@ -196,11 +196,13 @@ fn open_menu(host: &mut dyn ServerHost, uuid: u128, page: usize) {
     items[49] = stack(host, "minecraft:paper", &format!("Página {} de {pages}", page + 1));
     items[53] = stack(host, "minecraft:arrow", "Próxima página ▶");
     let title = Text::literal("💚 Bússola da Natureza Eclipse");
-    if let Ok(Some(window)) = host.open_menu(uuid, 6, title, items, MenuReplace::CloseFirst) {
-        let mut next = state(uuid);
-        next.window = window;
-        next.page = page;
-        save(uuid, next);
+    if let Some(player) = host.player(uuid) {
+        if let Ok(menu) = player.open_chest_menu(host, 6, title, items, MenuReplace::CloseFirst) {
+            let mut next = state(uuid);
+            next.window = menu.container_id(host).unwrap_or(0);
+            next.page = page;
+            save(uuid, next);
+        }
     }
 }
 
@@ -210,6 +212,7 @@ fn track(host: &mut dyn ServerHost, uuid: u128, id: &str, name: &str) {
         host,
         &format!("locate biome {id}"),
         PermissionLevel::Gamemasters,
+        true,
     );
     let text = format!("{output:?}");
     let coords = text.find('[').and_then(|start| {
@@ -234,9 +237,19 @@ fn track(host: &mut dyn ServerHost, uuid: u128, id: &str, name: &str) {
                 player.action_bar(host, Text::literal(&hud(pos[0], pos[2], name, tx, tz)));
             }
         }
-        None => player.tell(host, Text::literal(&format!(
-            "🌿 Não achei {name} nesta dimensão. Tenta outro bioma."
-        ))),
+        None => {
+            let _ = player.tell(host, Text::literal(&format!(
+                "🌿 Não achei {name} nesta dimensão. Tenta outro bioma."
+            )));
+        }
+    }
+}
+
+fn close_menu(host: &mut dyn ServerHost, uuid: u128) {
+    if let Some(player) = host.player(uuid) {
+        if let Some(menu) = player.container_menu(host) {
+            menu.close_container(host);
+        }
     }
 }
 
@@ -252,8 +265,58 @@ fn reset(host: &mut dyn ServerHost, uuid: u128) {
 #[derive(Default)]
 struct EclipseNatureCompass;
 
+struct CompassMenuPart;
+
+#[mod_api::sunrise_mod]
+impl MenuPart for CompassMenuPart {
+    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent<'_>) -> Flow {
+        let uuid = event.uuid;
+        let current = state(uuid);
+        if current.window != event.window {
+            return Flow::Continue;
+        }
+        match event.slot as usize {
+            1 => {
+                if let Some(player) = host.player(uuid) {
+                    let _ = player.tell(host, Text::literal("🌿 Busca: /natureza deserto"));
+                }
+            }
+            2 => {
+                close_menu(host, uuid);
+                if let (Some(player), Some((_, tx, tz, _))) = (host.player(uuid), current.target) {
+                    player.entity().run_command(
+                        host,
+                        &format!("spreadplayers {tx} {tz} 0 8 false @s"),
+                        PermissionLevel::Gamemasters,
+                        true,
+                    );
+                }
+            }
+            3 => {
+                reset(host, uuid);
+                open_menu(host, uuid, current.page);
+            }
+            8 => close_menu(host, uuid),
+            45 => open_menu(host, uuid, current.page.saturating_sub(1)),
+            53 => open_menu(host, uuid, current.page + 1),
+            slot @ 9..=44 => {
+                if let Some((id, name, _)) = biome(current.page * PAGE + slot - 9) {
+                    close_menu(host, uuid);
+                    track(host, uuid, &format!("minecraft:{id}"), name);
+                }
+            }
+            _ => {}
+        }
+        Flow::Cancel
+    }
+}
+
 #[mod_api::sunrise_mod]
 impl Hooks for EclipseNatureCompass {
+    fn register(&self, r: &mut dyn Registrar, _: &RegistrationContext) {
+        r.menu_part("minecraft:generic_9x6", CompassMenuPart);
+    }
+
     fn server_stopped(&self, _: &mut dyn ServerHost, _: &mut ServerStoppedEvent) {
         if let Ok(mut guard) = STATE.lock() {
             *guard = None;
@@ -288,12 +351,12 @@ impl Hooks for EclipseNatureCompass {
 
     fn right_click_item(&self, host: HostSide, event: &mut RightClickItemEvent) -> Flow {
         let is_compass = |id: Option<String>| id.as_deref() == Some(ITEM_ID);
-        let found = match host {
+        let found = match &host {
             HostSide::Server(server) => is_compass(
-                event.click.stack.as_ref().and_then(|s| s.item().id(server)),
+                event.click.stack.item().id(*server).map(str::to_string),
             ),
             HostSide::Client(client) => is_compass(
-                event.click.stack.as_ref().and_then(|s| s.item().id(client)),
+                event.click.stack.item().id(*client).map(str::to_string),
             ),
         };
         if !found {
@@ -310,46 +373,6 @@ impl Hooks for EclipseNatureCompass {
         Flow::Cancel
     }
 
-    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent<'_>) -> Flow {
-        let uuid = event.uuid;
-        let current = state(uuid);
-        if current.window != event.window {
-            return Flow::Continue;
-        }
-        match event.slot as usize {
-            1 => {
-                if let Some(player) = host.player(uuid) {
-                    player.tell(host, Text::literal("🌿 Busca: /natureza deserto"));
-                }
-            }
-            2 => {
-                host.close_menu(uuid);
-                if let (Some(player), Some((_, tx, tz, _))) = (host.player(uuid), current.target) {
-                    player.entity().run_command(
-                        host,
-                        &format!("spreadplayers {tx} {tz} 0 8 false @s"),
-                        PermissionLevel::Gamemasters,
-                        true,
-                    );
-                }
-            }
-            3 => {
-                reset(host, uuid);
-                open_menu(host, uuid, current.page);
-            }
-            8 => host.close_menu(uuid),
-            45 => open_menu(host, uuid, current.page.saturating_sub(1)),
-            53 => open_menu(host, uuid, current.page + 1),
-            slot @ 9..=44 => {
-                if let Some((id, name, _)) = biome(current.page * PAGE + slot - 9) {
-                    host.close_menu(uuid);
-                    track(host, uuid, &format!("minecraft:{id}"), name);
-                }
-            }
-            _ => {}
-        }
-        Flow::Cancel
-    }
 
     fn register_commands(&self, _: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         event.commands.push(Command::op("natureza", 0).executes(|host, source, _| {
@@ -367,10 +390,12 @@ impl Hooks for EclipseNatureCompass {
                             None if query.contains(':') => {
                                 track(host, player.uuid(), &query, &query)
                             }
-                            None => player.tell(
-                                host,
-                                Text::literal("🌿 Não conheço esse bioma. Usa /natureza."),
-                            ),
+                            None => {
+                                let _ = player.tell(
+                                    host,
+                                    Text::literal("🌿 Não conheço esse bioma. Usa /natureza."),
+                                );
+                            }
                         }
                     }
                 }

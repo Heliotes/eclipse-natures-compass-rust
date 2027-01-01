@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Empacota a Bússola da Natureza Eclipse v2.0.0 (reescrita do zero).
+"""Empacota a Bússola da Natureza Eclipse v2.0.1 (correção p/ Starling celular).
 
 Gera os arquivos de conteúdo (item, aba do criativo, receita, advancement,
 lang, modelo, textura própria), o manifesto/Cargo e os entregáveis em
@@ -15,10 +15,11 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent
 OUT = Path.home() / "workspace" / "your_files"
 MOD_ID = "eclipse_natures_compass"
-VERSION = "2.0.0"
-# Pin da build Sunrise reaproveitado do .smod de exemplo enviado pelo Waxen
-# (mesma build alvo). A ferramenta oficial deve regenerar se a build mudar.
-SUNRISE_PIN = "7a34d592d5da792abe8a003eaab564f2711a83fb"
+VERSION = "2.0.1"
+# Pin da build Sunrise do Starling 0.9.3 (celular), conferido em mods
+# públicos de celular. O pin antigo (do exemplo One Block) não casava com
+# o Starling dele e o Compile não avançava.
+SUNRISE_PIN = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 
 
 def write(path: Path, content: str) -> None:
@@ -81,8 +82,6 @@ version = "{VERSION}"
 description = "Bússola que acha biomas e mostra quantos blocos faltam. Usa na mão para abrir o menu ou digita /natureza."
 authors = ["Waxen"]
 license = "MIT"
-api = "0.2"
-capabilities = ["registries"]
 side = "both"
 
 [native]
@@ -198,11 +197,24 @@ sunrise-mod-api = {{ path = ".sunrise/sdk/api/crates/sunrise-mod-api" }}
     readme = f"""BÚSSOLA DA NATUREZA ECLIPSE v{VERSION} — Rust, pro celular 💚🧭
 Reescrita do zero, código e textura nossos, verde neon Eclipse.
 
-COMO INSTALAR NO CELULAR (Starling atual)
-1. Abre o arquivo Eclipse_Natures_Compass_Rust_Celular.smod com o Starling.
-2. Vai em Opções > Mods e liga o mod.
-3. Em Opções > Mods > Compile (precisa de internet nessa parte).
-4. Entra num mundo Minecraft 26.3 e pega a bússola.
+COMO INSTALAR NO CELULAR (Starling 0.9.3) — fluxo certo
+IMPORTANTE: não é só abrir o arquivo. Tem que IMPORTAR pelo launcher,
+senão o mod cai na pasta errada e o Compile não encontra ele.
+1. Apaga/desliga a versão antiga (2.0.0) na lista de mods, se tiver.
+2. No launcher do Starling, abre Mods. Cola o link do .smod na caixa
+   de busca e toca em Import .smod. (Com arquivo baixado: Installed >
+   + Import e escolhe o arquivo.)
+3. Toca em Play pra entrar no jogo.
+4. Dentro do jogo: Opções > Modificações (Mods). Marca a caixinha da
+   Bússola da Natureza Eclipse pra ligar ela.
+5. Toca no botão Compile (não é o aviso amarelo "Não compilado", esse
+   é só um aviso). Ele pergunta se tem certeza: toca Compile de novo.
+   Precisa de internet e pode demorar alguns minutos.
+6. Quando terminar, toca em Restart now (reiniciar).
+7. Entra num mundo Minecraft 26.3 e pega a bússola.
+Se não aparecer botão Compile: o mod não foi importado pelo launcher,
+volta no passo 2. Se aparecer "Compile again" em vermelho: compila de
+novo (passos 5 e 6).
 
 COMO PEGAR A BÚSSOLA
 - Criativo: aba "Bússola da Natureza Eclipse" (ou busca pelo nome).
@@ -250,7 +262,8 @@ LIMITES HONESTOS
 - Inspirado no Nature's Compass (CurseForge); implementação, textura e
   textos são originais nossos, sem copiar código/assets do mod Java.
 """
-    write(ROOT / "LEIA-ME.txt", readme)
+    write(ROOT / "README.md", readme)
+    write(ROOT / "README.md", readme)
 
     # Pacotes
     OUT.mkdir(parents=True, exist_ok=True)
@@ -258,7 +271,7 @@ LIMITES HONESTOS
         "sunrise-mod.toml",
         "Cargo.toml",
         "icon.png",
-        "LEIA-ME.txt",
+        "README.md",
         "src/lib.rs",
     ]
     for base in ("assets", "data"):

@@ -1,19 +1,67 @@
-# Bússola da Natureza Eclipse 🧭💚
+BÚSSOLA DA NATUREZA ECLIPSE v2.0.1 — Rust, pro celular 💚🧭
+Reescrita do zero, código e textura nossos, verde neon Eclipse.
 
-Mod em **Rust** (`.smod`) para Minecraft **26.3** no celular (Starling/Sunrise), recriado do zero e inspirado no Nature's Compass.
+COMO INSTALAR NO CELULAR (Starling 0.9.3) — fluxo certo
+IMPORTANTE: não é só abrir o arquivo. Tem que IMPORTAR pelo launcher,
+senão o mod cai na pasta errada e o Compile não encontra ele.
+1. Apaga/desliga a versão antiga (2.0.0) na lista de mods, se tiver.
+2. No launcher do Starling, abre Mods. Cola o link do .smod na caixa
+   de busca e toca em Import .smod. (Com arquivo baixado: Installed >
+   + Import e escolhe o arquivo.)
+3. Toca em Play pra entrar no jogo.
+4. Dentro do jogo: Opções > Modificações (Mods). Marca a caixinha da
+   Bússola da Natureza Eclipse pra ligar ela.
+5. Toca no botão Compile (não é o aviso amarelo "Não compilado", esse
+   é só um aviso). Ele pergunta se tem certeza: toca Compile de novo.
+   Precisa de internet e pode demorar alguns minutos.
+6. Quando terminar, toca em Restart now (reiniciar).
+7. Entra num mundo Minecraft 26.3 e pega a bússola.
+Se não aparecer botão Compile: o mod não foi importado pelo launcher,
+volta no passo 2. Se aparecer "Compile again" em vermelho: compila de
+novo (passos 5 e 6).
 
-## O que faz
-- Usa a bússola na mão e abre o menu de seleção de biomas (64 biomas, categorias e páginas)
-- Mostra o tempo todo **quantos blocos faltam**, direção e coordenadas até o bioma
-- Item no inventário criativo (aba própria) e com craft: folha, esmeralda + bússola comum + esmeralda, folha
-- Teleportar, resetar e fechar pelo menu
-- Comandos: `/natureza`, `/natureza <bioma>`, `/bioma <bioma>`, `/natureza_parar`, `/bussola_natureza`
+COMO PEGAR A BÚSSOLA
+- Criativo: aba "Bússola da Natureza Eclipse" (ou busca pelo nome).
+- Craft na mesa 3x3:
+    [     ] [folha]   [     ]
+    [esmeralda] [bússola comum] [esmeralda]
+    [     ] [folha]   [     ]
+  Folha de qualquer árvore, 2 esmeraldas e 1 bússola comum.
+- Comando: /bussola_natureza
 
-## Como instalar no celular
-1. Baixe o arquivo `.smod` da versão mais recente
-2. Abra com o Starling
-3. Vá em **Opções > Mods > Compile** (precisa de internet)
-4. Entre no mundo e use a bússola
+COMO USAR (igual ao original)
+1. Usa a bússola na mão: abre o menu de escolher bioma.
+2. Clica num bioma (64 biomas, categorias e páginas no menu).
+3. Na tela aparece o tempo todo quantos blocos faltam, por exemplo:
+   🌿 Deserto • faltam 342 blocos • direção: nordeste ↗ • X 1200 Z -850
+   O número diminui conforme você anda na direção certa.
+4. Chegando a 16 blocos ou menos, ela avisa que você chegou.
+5. No menu também tem: info do bioma com os blocos que faltam,
+   categoria, buscar pelo nome, teleportar pro bioma e resetar.
 
-## Aviso
-Código, textura e textos originais. Não é o mod Java original e não contém arquivos dele.
+COMANDOS DE APOIO
+/natureza              abre o menu
+/natureza deserto      procura direto (aceita nome em português ou id,
+                       ex.: /natureza minecraft:desert, qualquer bioma)
+/bioma selva           mesmo que /natureza <nome>
+/natureza_parar        reseta a bússola
+/bussola_natureza      entrega a bússola
+
+DIFERENÇAS DO ORIGINAL (limite do celular)
+- O menu é de baú clicável do Sunrise/Starling, não a tela desenhada do Java.
+- Não tem campo de busca digitada no menu: usa /natureza <nome> ou o filtro
+  por categoria.
+- A agulha do item não gira pro bioma: quem guia é o aviso na tela com
+  blocos faltando, direção e coordenadas.
+- Teleportar precisa de permissão de comando no mundo.
+- Bioma de outra dimensão (Nether/End) só localiza estando nela.
+
+LIMITES HONESTOS
+- Não foi compilado nem testado no celular aqui (sem cargo/SDK nesta
+  máquina): o primeiro Compile no Starling é o teste real. Se der erro,
+  manda print que a gente arruma.
+- Precisa do Starling atual (baseado no Sunrise) e da cópia legal do
+  Minecraft Java 26.3. Versões antigas do Starling (.hmod/.hnmod) não
+  rodam este arquivo.
+- Inspirado no Nature's Compass (CurseForge); implementação, textura e
+  textos são originais nossos, sem copiar código/assets do mod Java.

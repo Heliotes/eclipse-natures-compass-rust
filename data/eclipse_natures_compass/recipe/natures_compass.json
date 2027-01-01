@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "ECE",
+    " L "
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:leaves"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "id": "eclipse_natures_compass:natures_compass",
+    "count": 1
+  }
+}

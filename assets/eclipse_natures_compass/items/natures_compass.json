@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "eclipse_natures_compass:item/natures_compass"
+  }
+}

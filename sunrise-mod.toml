@@ -1,13 +1,16 @@
 id = "eclipse_natures_compass"
 name = "Bússola da Natureza Eclipse"
-version = "2.1.0"
+version = "2.2.0"
 description = "Bússola que acha biomas e mostra quantos blocos faltam. Usa na mão para abrir o menu ou digita /natureza."
 authors = ["Waxen"]
 license = "MIT"
 homepage = "https://github.com/Heliotes/eclipse-natures-compass-rust"
 issues = "https://github.com/Heliotes/eclipse-natures-compass-rust/issues"
 side = "both"
+api = "0.2"
+capabilities = ["registries"]
 
 [native]
 game = "26.3"
 sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Empacota a Bússola da Natureza Eclipse v2.1.0 (enxuta p/ compilar no Starling celular).
+"""Empacota a Bússola da Natureza Eclipse v2.2.0 (formato igual aos mods que funcionam no Starling celular).
 
 Gera os arquivos de conteúdo (item, aba do criativo, receita, advancement,
 lang, modelo, textura própria), o manifesto/Cargo e os entregáveis em
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent
 OUT = Path.home() / "workspace" / "your_files"
 MOD_ID = "eclipse_natures_compass"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 # Pin da build Sunrise do Starling 0.9.3/0.9.4 (celular), conferido em mods
 # públicos de celular. O pin antigo (do exemplo One Block) não casava com
 # o Starling dele e o Compile não avançava.
@@ -82,11 +82,16 @@ version = "{VERSION}"
 description = "Bússola que acha biomas e mostra quantos blocos faltam. Usa na mão para abrir o menu ou digita /natureza."
 authors = ["Waxen"]
 license = "MIT"
+homepage = "https://github.com/Heliotes/eclipse-natures-compass-rust"
+issues = "https://github.com/Heliotes/eclipse-natures-compass-rust/issues"
 side = "both"
+api = "0.2"
+capabilities = ["registries"]
 
 [native]
 game = "26.3"
 sunrise = "{SUNRISE_PIN}"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
 ''',
     )
     write(
@@ -98,6 +103,7 @@ edition = "2024"
 
 [dependencies]
 sunrise-mod-api = {{ path = ".sunrise/sdk/api/crates/sunrise-mod-api" }}
+log = "0.4"
 ''',
     )
 
@@ -200,7 +206,7 @@ Reescrita do zero, código e textura nossos, verde neon Eclipse.
 COMO INSTALAR NO CELULAR (Starling 0.9.3/0.9.4) — fluxo certo
 IMPORTANTE: não é só abrir o arquivo. Tem que IMPORTAR pelo launcher,
 senão o mod cai na pasta errada e o Compile não encontra ele.
-1. Apaga/desliga a versão antiga (2.0.x) na lista de mods, se tiver.
+1. Apaga/desliga a versão antiga (2.0.x/2.1.0) na lista de mods, se tiver.
 2. No launcher do Starling, abre Mods. Cola o link do .smod na caixa
    de busca e toca em Import .smod. (Com arquivo baixado: Installed >
    + Import e escolhe o arquivo.)
@@ -273,8 +279,10 @@ LIMITES HONESTOS
     package_files = [
         "sunrise-mod.toml",
         "Cargo.toml",
+        "Cargo.lock",
         "icon.png",
         "README.md",
+        "LICENSE",
         "src/lib.rs",
     ]
     for base in ("assets", "data"):

@@ -1,6 +1,6 @@
 id = "eclipse_natures_compass"
 name = "Bússola da Natureza Eclipse"
-version = "2.2.0"
+version = "2.2.2"
 description = "Bússola que acha biomas e mostra quantos blocos faltam. Usa na mão para abrir o menu ou digita /natureza."
 authors = ["Waxen"]
 license = "MIT"

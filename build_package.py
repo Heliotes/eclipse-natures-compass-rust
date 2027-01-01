@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Empacota a Bússola da Natureza Eclipse v2.2.0 (formato igual aos mods que funcionam no Starling celular).
+"""Empacota a Bússola da Natureza Eclipse v2.2.2 (formato igual aos mods que funcionam no Starling celular).
 
 Gera os arquivos de conteúdo (item, aba do criativo, receita, advancement,
 lang, modelo, textura própria), o manifesto/Cargo e os entregáveis em
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent
 OUT = Path.home() / "workspace" / "your_files"
 MOD_ID = "eclipse_natures_compass"
-VERSION = "2.2.0"
+VERSION = "2.2.2"
 # Pin da build Sunrise do Starling 0.9.3/0.9.4 (celular), conferido em mods
 # públicos de celular. O pin antigo (do exemplo One Block) não casava com
 # o Starling dele e o Compile não avançava.
@@ -171,10 +171,13 @@ log = "0.4"
             "type": "minecraft:crafting_shaped",
             "category": "misc",
             "pattern": [" L ", "ECE", " L "],
+            # Ingrediente e string direta desde o Minecraft 1.21.2:
+            # "minecraft:compass" item, "#minecraft:leaves" tag.
+            # Objeto {"item": ...}/{"tag": ...} e recusado no 26.3.
             "key": {
-                "L": {"tag": "minecraft:leaves"},
-                "E": {"item": "minecraft:emerald"},
-                "C": {"item": "minecraft:compass"},
+                "L": "#minecraft:leaves",
+                "E": "minecraft:emerald",
+                "C": "minecraft:compass",
             },
             "result": {"id": f"{MOD_ID}:natures_compass", "count": 1},
         },
@@ -206,7 +209,7 @@ Reescrita do zero, código e textura nossos, verde neon Eclipse.
 COMO INSTALAR NO CELULAR (Starling 0.9.3/0.9.4) — fluxo certo
 IMPORTANTE: não é só abrir o arquivo. Tem que IMPORTAR pelo launcher,
 senão o mod cai na pasta errada e o Compile não encontra ele.
-1. Apaga/desliga a versão antiga (2.0.x/2.1.0) na lista de mods, se tiver.
+1. Apaga/desliga a versão antiga (2.2.1 ou anterior) na lista de mods, se tiver.
 2. No launcher do Starling, abre Mods. Cola o link do .smod na caixa
    de busca e toca em Import .smod. (Com arquivo baixado: Installed >
    + Import e escolhe o arquivo.)
@@ -262,9 +265,9 @@ DIFERENÇAS DO ORIGINAL (limite do celular)
 - Bioma de outra dimensão (Nether/End) só localiza estando nela.
 
 LIMITES HONESTOS
-- Não foi compilado nem testado no celular aqui (sem cargo/SDK nesta
-  máquina): o primeiro Compile no Starling é o teste real. Se der erro,
-  manda print que a gente arruma.
+- O código foi compilado de verdade aqui (cargo check contra o SDK do
+  pin) e a v2.2.1 compilou no Starling; a v2.2.2 corrige o formato da
+  receita que o jogo recusou. Se der outro erro, manda print.
 - Precisa do Starling atual (baseado no Sunrise) e da cópia legal do
   Minecraft Java 26.3. Versões antigas do Starling (.hmod/.hnmod) não
   rodam este arquivo.
@@ -272,7 +275,7 @@ LIMITES HONESTOS
   textos são originais nossos, sem copiar código/assets do mod Java.
 """
     write(ROOT / "README.md", readme)
-    write(ROOT / "README.md", readme)
+    write(ROOT / "LEIA-ME.txt", readme)
 
     # Pacotes
     OUT.mkdir(parents=True, exist_ok=True)

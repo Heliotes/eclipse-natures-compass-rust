@@ -7,15 +7,9 @@
     " L "
   ],
   "key": {
-    "L": {
-      "tag": "minecraft:leaves"
-    },
-    "E": {
-      "item": "minecraft:emerald"
-    },
-    "C": {
-      "item": "minecraft:compass"
-    }
+    "L": "#minecraft:leaves",
+    "E": "minecraft:emerald",
+    "C": "minecraft:compass"
   },
   "result": {
     "id": "eclipse_natures_compass:natures_compass",

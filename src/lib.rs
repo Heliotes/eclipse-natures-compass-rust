@@ -1,4 +1,4 @@
-//! Bússola da Natureza Eclipse v2.1.0 — versão enxuta para compilar rápido
+//! Bússola da Natureza Eclipse v2.2.2 — versão enxuta para compilar rápido
 //! no Starling do celular. Menu de biomas, HUD com quantos blocos faltam,
 //! criativo e craft (conteúdo). Código original sobre `mod_api`.
 

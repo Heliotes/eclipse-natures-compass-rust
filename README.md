@@ -1,19 +1,23 @@
-BÚSSOLA DA NATUREZA ECLIPSE v2.0.1 — Rust, pro celular 💚🧭
+BÚSSOLA DA NATUREZA ECLIPSE v2.1.0 — Rust, pro celular 💚🧭
 Reescrita do zero, código e textura nossos, verde neon Eclipse.
 
-COMO INSTALAR NO CELULAR (Starling 0.9.3) — fluxo certo
+COMO INSTALAR NO CELULAR (Starling 0.9.3/0.9.4) — fluxo certo
 IMPORTANTE: não é só abrir o arquivo. Tem que IMPORTAR pelo launcher,
 senão o mod cai na pasta errada e o Compile não encontra ele.
-1. Apaga/desliga a versão antiga (2.0.0) na lista de mods, se tiver.
+1. Apaga/desliga a versão antiga (2.0.x) na lista de mods, se tiver.
 2. No launcher do Starling, abre Mods. Cola o link do .smod na caixa
    de busca e toca em Import .smod. (Com arquivo baixado: Installed >
    + Import e escolhe o arquivo.)
 3. Toca em Play pra entrar no jogo.
 4. Dentro do jogo: Opções > Modificações (Mods). Marca a caixinha da
-   Bússola da Natureza Eclipse pra ligar ela.
+   Bússola da Natureza Eclipse pra ligar ela. IMPORTANTE: desliga
+   os outros mods nativos nessa hora, porque o Compile junta todos
+   os ligados numa biblioteca só e demora muito mais.
 5. Toca no botão Compile (não é o aviso amarelo "Não compilado", esse
    é só um aviso). Ele pergunta se tem certeza: toca Compile de novo.
-   Precisa de internet e pode demorar alguns minutos.
+   Precisa de internet. Só com a bússola ligada deve levar poucos
+   minutos; se passar de 10 minutos, fecha e abre o Starling e
+   compila de novo só com ela ligada.
 6. Quando terminar, toca em Restart now (reiniciar).
 7. Entra num mundo Minecraft 26.3 e pega a bússola.
 Se não aparecer botão Compile: o mod não foi importado pelo launcher,
@@ -31,13 +35,13 @@ COMO PEGAR A BÚSSOLA
 
 COMO USAR (igual ao original)
 1. Usa a bússola na mão: abre o menu de escolher bioma.
-2. Clica num bioma (64 biomas, categorias e páginas no menu).
+2. Clica num bioma (64 biomas e páginas no menu).
 3. Na tela aparece o tempo todo quantos blocos faltam, por exemplo:
    🌿 Deserto • faltam 342 blocos • direção: nordeste ↗ • X 1200 Z -850
    O número diminui conforme você anda na direção certa.
 4. Chegando a 16 blocos ou menos, ela avisa que você chegou.
 5. No menu também tem: info do bioma com os blocos que faltam,
-   categoria, buscar pelo nome, teleportar pro bioma e resetar.
+   buscar pelo nome, teleportar pro bioma e resetar.
 
 COMANDOS DE APOIO
 /natureza              abre o menu
@@ -49,8 +53,7 @@ COMANDOS DE APOIO
 
 DIFERENÇAS DO ORIGINAL (limite do celular)
 - O menu é de baú clicável do Sunrise/Starling, não a tela desenhada do Java.
-- Não tem campo de busca digitada no menu: usa /natureza <nome> ou o filtro
-  por categoria.
+- Não tem campo de busca digitada no menu: usa /natureza <nome> ou passa as páginas do menu.
 - A agulha do item não gira pro bioma: quem guia é o aviso na tela com
   blocos faltando, direção e coordenadas.
 - Teleportar precisa de permissão de comando no mundo.
